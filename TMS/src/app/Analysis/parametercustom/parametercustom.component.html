@@ -1,0 +1,11 @@
+ <!-- From Date :
+ <input type="date"     placeholder="Date format [mm/dd/yyyy]" class="rich-text-look" style="width:100px;height:20px;"  />
+   &nbsp;           
+ To Date :
+ <input type="date"    placeholder="Date format [mm/dd/yyyy]" class="rich-text-look" style="width:100px;height:20px;"  />
+       -->
+       <form [formGroup]="dateForm">
+        From Date : <input type="date" formControlName="fromDate" style="width: 100px;">
+        To Date   : <input type="date" formControlName="toDate" style="width: 100px;">&nbsp;
+        <button type="submit" class="btn-submit" (click)="submitDates()" > Submit </button>
+      </form>

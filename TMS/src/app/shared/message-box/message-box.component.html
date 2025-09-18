@@ -1,0 +1,13 @@
+<div *ngIf="show" class="modal-backdrop" [ngClass]="type">
+  <!-- Modal Content -->
+  <div class="modal" *ngIf="show">
+  <h3>{{ title }}</h3>
+  <p>{{ message }}</p> 
+  <div *ngIf="type === 'confirm'" class="actions">
+    <!-- pass true / false explicitly -->
+    <button (click)="onConfirm(true)" class="submit-btn">Yes</button> &nbsp;&nbsp;
+    <button (click)="onConfirm(false)" class="submit-btn">No</button>
+  </div>
+</div>
+</div>
+ 

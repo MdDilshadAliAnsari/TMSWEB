@@ -1,0 +1,128 @@
+<div class="container">
+    <div *ngIf="errorMessage" class="error-box">
+    {{ errorMessage }}
+    </div>
+   
+    <button class="bg-blue-500 text-white px-4 py-1 rounded text-sm" class="btn-back" (click)="AddNewTask()"> <b>+</b> Add New Task</button> &nbsp;
+    <button class="bg-blue-500 text-white px-4 py-1 rounded text-sm" class="btn-back" (click)="AddNewTaskinExcel()" *ngIf="userRole === 'Admin' || userRole === 'Super Admin'" > <b>+</b> Upload Task in Excel</button>
+ 
+    <input type="text" [(ngModel)]="searchText" (input)="onSearchChange()" placeholder="Search for..." class="search-box" />
+    &nbsp;<button class="bg-blue-500 text-white px-4 py-1 rounded text-sm" class="btn-back" (click)="exportPdf()">Export to PDF</button>
+    &nbsp;<button class="bg-blue-500 text-white px-4 py-1 rounded text-sm" class="btn-back" (click)="exportExcel()">Export to Excel</button>
+
+    <div class="table-wrapper" *ngIf="!isLoading">
+       <table class="table-custom">
+      <thead>
+        <tr>
+            <th>Actions</th>
+            <th>Ticket ID</th>
+            <th>Project Name</th>
+            <th>Ticket Description</th>
+            <th>Issue Type</th>
+            <th>Ticket Created Time</th>
+            <th>Contact Name</th>
+            <th>Status</th> 
+           
+        </tr>
+      </thead>
+      <tbody *ngIf="pagedTasks.length > 0; else noRecords" >
+        <tr *ngFor="let item of pagedTasks; let i = index" > 
+          <td>
+             <!-- Admin / Super Admin -->
+        <div *ngIf="userRole === 'Admin' || userRole === 'Super Admin'">
+          <i class="bi bi-eye text-info mx-1"
+             title="View"
+             style="cursor: pointer"
+             (click)="viewTask(item.mainId)"></i>&nbsp;
+
+          <i class="bi bi-check2-circle text-success mx-1"
+             title="Change Status"
+             style="cursor: pointer"
+             (click)="changeStatus(item.mainId)"></i>&nbsp;
+
+          <i class="bi bi-chat-left-text text-warning mx-1"
+             title="Add Comment"
+             style="cursor: pointer"
+             (click)="addComment(item.mainId)"></i>&nbsp;
+
+          <i class="bi bi-person-plus text-primary mx-1"
+             title="Assign"
+             style="cursor: pointer"
+             (click)="assignTask(item.mainId)"></i>&nbsp;
+
+          <i class="fas fa-upload upload-icon"
+             title="Upload Document"
+             style="cursor: pointer"
+             (click)="UploadDocument(item.mainId)"></i>
+        </div>
+
+        <!-- Developer -->
+        <div *ngIf="userRole === 'Developer'">
+          <i class="bi bi-eye text-info mx-1"
+             title="View"
+             style="cursor: pointer"
+             (click)="viewTask(item.mainId)"></i>&nbsp;
+
+          <i class="bi bi-chat-left-text text-warning mx-1"
+             title="Add Comment"
+             style="cursor: pointer"
+             (click)="addComment(item.mainId)"></i>&nbsp;
+
+          <i class="fas fa-upload upload-icon"
+             title="Upload Document"
+             style="cursor: pointer"
+             (click)="UploadDocument(item.mainId)"></i>
+        </div>
+
+        <!-- Customer -->
+        <div *ngIf="userRole === 'Customer'">
+          <i class="bi bi-eye text-info mx-1"
+             title="View"
+             style="cursor: pointer"
+             (click)="viewTask(item.mainId)"></i>&nbsp;
+
+          <i class="bi bi-check2-circle text-success mx-1"
+             title="Change Status"
+             style="cursor: pointer"
+             (click)="changeStatus(item.mainId)"></i>&nbsp;
+
+          <i class="bi bi-chat-left-text text-warning mx-1"
+             title="Add Comment"
+             style="cursor: pointer"
+             (click)="addComment(item.mainId)"></i>
+        </div>
+        
+         </td>
+        <td>  {{ item.task.taskserialno }}</td>
+        <td>  {{ item.projectName }}</td>
+        <td>  {{ item.task.description }}</td>
+        <td>  {{ item.categoryName}} </td>
+        <td>  {{ item.task.createdon  | date: 'dd/MM/yyyy hh:mm a'  }}</td>
+        <td>  {{ item.senderEmail}} </td>
+        <td>  {{ item.status}} </td> 
+        </tr>
+      </tbody>
+       </table>
+    <ng-template #noRecords>
+      <p class="no-roles-container">No record found.</p>  
+    </ng-template>
+  
+     <!-- Pagination -->
+   <div class="d-flex justify-content-between align-items-center">
+      <div>
+        <br/><button class="btn btn-outline-primary btn-sm" (click)="page = page - 1" [disabled]="page === 1">Previous</button> &nbsp;
+          <button class="btn btn-outline-primary btn-sm" (click)="page = page + 1" [disabled]="(page * pageSize) >= filteredtasks.length">Next</button>
+        &nbsp;  <select [(ngModel)]="pageSize" class="form-select w-auto">
+                <option *ngFor="let size of [5, 10, 20, 50]" [value]="size">{{ size }}</option>
+                </select>
+      </div> 
+    </div>
+
+
+  
+  </div> 
+   <div *ngIf="isLoading" class="loader-container">
+      <div class="spinner"></div>
+      <p>Loading...</p>
+    </div>
+  

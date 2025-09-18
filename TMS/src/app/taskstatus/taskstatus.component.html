@@ -1,0 +1,28 @@
+<div class="container">
+    <!-- role.component.html -->
+    <div *ngIf="errorMessage" class="error-box">{{ errorMessage }}</div>
+    
+    <div class="table-wrapper">
+    <table *ngIf="Masterstatus.length > 0; else noRoles" class="table-custom">
+      <thead>
+        <tr>
+          <th style="display: none;">Role ID</th>
+          <th>TASK MASTER STATUS NAME</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let master of Masterstatus">
+          <td style="display: none;">{{ master.statusid }}</td>
+          <td>{{ master.name }}</td>
+        </tr>
+      </tbody>
+    </table>
+    
+    <ng-template #noRoles>
+      <p>No TASK MASTER STATUS found.</p>
+    </ng-template>
+    </div>
+    
+    
+      
+    

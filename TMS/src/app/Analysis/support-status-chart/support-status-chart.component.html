@@ -1,0 +1,109 @@
+<div class="chart-container">
+  <h3>Support Status</h3>
+<div *ngIf="total > 0; else noData">
+  <div class="donut-chart" >
+    <svg viewBox="0 0 36 36" class="donut" role="img" aria-label="Support status donut chart">
+      <!-- Background ring -->
+      <circle class="ring-bg" cx="18" cy="18" r="15.9155" />
+
+      <!-- New arc -->
+      <circle
+        class="new"
+        cx="18"
+        cy="18"
+        r="15.9155"
+        [attr.stroke-dasharray]="newStroke"
+        [attr.stroke-dashoffset]="newOffset"
+      >
+        <title>New: {{ new }} tickets ({{ newPercent | number:'1.0-0' }}%)</title>
+      </circle>
+
+      <!-- Inprocess arc -->
+      <circle
+        class="inprocess"
+        cx="18"
+        cy="18"
+        r="15.9155"
+        [attr.stroke-dasharray]="inprocessStroke"
+        [attr.stroke-dashoffset]="inprocessOffset"
+      >
+        <title>Inprocess: {{ inprocess }} tickets ({{ inprocessPercent | number:'1.0-0' }}%)</title>
+      </circle>
+
+      <!-- Resolved arc -->
+      <circle
+        class="resolved"
+        cx="18"
+        cy="18"
+        r="15.9155"
+        [attr.stroke-dasharray]="resolvedStroke"
+        [attr.stroke-dashoffset]="resolvedOffset"
+      >
+        <title>Resolved: {{ resolved }} tickets ({{ resolvedPercent | number:'1.0-0' }}%)</title>
+      </circle>
+
+      <!-- Hold arc -->
+      <circle
+        class="hold"
+        cx="18"
+        cy="18"
+        r="15.9155"
+        [attr.stroke-dasharray]="holdStroke"
+        [attr.stroke-dashoffset]="holdOffset"
+      >
+        <title>Hold: {{ hold }} tickets ({{ holdPercent | number:'1.0-0' }}%)</title>
+      </circle>
+
+      <!-- Closed arc -->
+      <circle
+        class="closed"
+        cx="18"
+        cy="18"
+        r="15.9155"
+        [attr.stroke-dasharray]="closedStroke"
+        [attr.stroke-dashoffset]="closedOffset"
+      >
+        <title>Closed: {{ closed }} tickets ({{ closedPercent | number:'1.0-0' }}%)</title>
+      </circle>
+
+      <!-- Center text -->
+      <text x="18" y="20.5" class="center-text">
+        {{ resolvedPercent | number:'1.0-0' }}%
+      </text>
+    </svg>
+  </div>
+
+  <!-- Legends -->
+<!-- Legends -->
+<div class="legend openN">
+  <span class="legend-color new"></span>
+  New: {{ new }} ({{ newPercent | number:'1.0-3' }}%)
+</div>
+
+<div class="legend openI">
+  <span class="legend-color inprocess"></span>
+  Inprocess: {{ inprocess }} ({{ inprocessPercent | number:'1.0-3' }}%)
+</div>
+
+<div class="legend openR">
+  <span class="legend-color resolved"></span>
+  &nbsp;Resolved: {{ resolved }} ({{ resolvedPercent | number:'1.0-3' }}%)
+</div>
+
+<div class="legend openH">
+  <span class="legend-color hold"></span>
+  Hold: {{ hold }} ({{ holdPercent | number:'1.0-3' }}%)
+</div>
+
+<div class="legend openC">
+  <span class="legend-color closed"></span>
+  Closed: {{ closed }} ({{ closedPercent |number:'1.0-3' }}%)
+</div>
+</div>
+
+<!-- Show this when total = 0 -->
+<ng-template #noData>
+  <div class="no-data">
+    <p>No Data Available</p>
+  </div>
+</ng-template>

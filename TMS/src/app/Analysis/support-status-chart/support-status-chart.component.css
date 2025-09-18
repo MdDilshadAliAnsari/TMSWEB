@@ -1,0 +1,161 @@
+.chart-container {
+  width:91%;
+  height: 200px;  
+  max-width: 475px;
+  margin: 2rem auto;
+  padding: 1rem;
+  border: 1px solid #444;
+  box-shadow: 0 0 5px rgba(0,0,0,0.2);
+  background: #fff;
+  font-family: Arial, sans-serif;
+  text-align: left;
+}
+
+.chart-container h3 {
+  font-size: 16px;
+  /* border-bottom: 2px solid #e46a4c; */
+  display: inline-block;
+  padding-bottom: 0.1rem;
+  margin-bottom: 0.5rem;
+}
+
+.donut-chart {
+  width: 150px;
+  height: 150px;
+  margin: auto;
+}
+
+.donut {
+  transform: rotate(-90deg);
+  width: 100%;
+  height: 100%;
+}
+
+.ring-bg {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 3;
+}
+.new {
+  fill: none;
+  stroke: green;
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+.inprocess {
+  fill: none;
+  stroke: darkgoldenrod;
+  stroke-width: 3;
+  stroke-linecap: round;
+} 
+.resolved {
+  fill: none;
+  stroke: royalblue;
+  stroke-width: 3;
+  stroke-linecap: round;
+} 
+.hold {
+  fill: none;
+  stroke: darkolivegreen;
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+.closed {
+  fill: none;
+  stroke: purple; /* purple, or any color you like */
+  stroke-width: 3;
+  stroke-linecap: round;
+  transition: stroke-dasharray 0.3s ease;
+}
+.center-text {
+  font-size: 4px;
+  text-anchor: middle;
+  fill: #ddd;
+  transform: rotate(90deg);
+  dominant-baseline: middle;
+}
+
+/* .legend {
+  margin-top: 10px;
+  font-size: 13px;
+  text-align: left;
+} */
+/* .legend {
+  margin-top: 12px;
+  text-align: left;
+  font-size: 13px;
+}
+
+.legend div {
+  display: flex;
+  align-items: center;
+  margin-bottom: 6px;
+}
+
+.legend-color {
+  width: 12px;
+  height: 12px;
+  display: inline-block;
+  margin-right: 8px;
+  border-radius: 2px;
+  flex-shrink: 0;
+} */
+
+
+.legend {
+  margin-top: 12px;
+  text-align: left;
+  font-size: 11px;
+}
+
+.legend div {
+  display: flex;
+  align-items: center;
+  margin-bottom: 5px;
+}
+
+.legend-color {
+  width: 12px;
+  height: 12px;
+  display: inline-block;
+  margin-right: 8px;
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+
+/* Colors */
+.legend-color.new {
+  background-color:green;;
+}
+.legend-color.inprocess { 
+  background-color: darkgoldenrod;;
+}
+.legend-color.resolved {
+  background-color: royalblue;
+}
+.legend-color.hold {
+  background-color: darkolivegreen;
+} 
+circle.closed {
+  fill: none;
+  stroke: purple; /* or any color */
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+.legend-color.closed {
+  background-color: purple;
+} 
+.openN{margin-left: 67%;     margin-top: -30%;}  
+.openI{margin-left: 68%;     margin-top:  15%;}
+.openH{margin-left: 5%;      margin-top: -15%;}
+.openR{margin-left: 50%;     margin-top:  6%;} 
+.openC{margin-left: 2%;     margin-top: -25%;} 
+
+
+
+.no-data {
+  text-align: center;
+  font-weight: bold;
+  color: gray;
+  margin-top: 20px;
+}

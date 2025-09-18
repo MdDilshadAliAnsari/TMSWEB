@@ -1,0 +1,19 @@
+<form (ngSubmit)="submit()"> 
+    <b>Select option:</b>
+    <div role="radiogroup" aria-label="Six options (reactive)"  class="radio-group"> 
+      <label *ngFor="let o of options"  class="radio-item">
+        <input 
+          type="radio"
+          [value]="o.value"
+          [formControl]="control"
+          name="sixOptionsReactive"
+        />
+        <span class="custom-radio"></span>
+        <span>{{ o.label }}</span>
+      </label>
+    </div>
+  
+ <!-- <p>Selected: {{ control.value }}</p> 
+    <button type="submit">Submit</button>  -->
+  </form>
+  

@@ -1,0 +1,23 @@
+<div class="ChangePWD-card">
+    <div class="ChangePWD-title">Change password</div>
+    <div *ngIf="errorMessage" class="error-box">
+      {{ errorMessage }}
+    </div>
+      <form (ngSubmit)="changePwd()">    
+              <div class="ChangePWD-field">
+                 New password &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;: 
+                <span> <input type="password"      [(ngModel)]="mainpwd"     [ngModelOptions]="{ standalone: true }"   placeholder="Current Password"  required /></span>
+              </div>
+              <div class="ChangePWD-field"> 
+                 Current password &nbsp;&nbsp;&nbsp; :
+                <span> <input type="password"     [(ngModel)]="user.pwd"     [ngModelOptions]="{ standalone: true }"  placeholder=" New Password"   required/></span>
+              </div>
+              <div class="ChangePWD-field"> 
+                Confirm  password&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:  
+                <span>  <input type="password"      [(ngModel)]="confpwd"    [ngModelOptions]="{ standalone: true }"   placeholder="Confirm Password"  required  /></span>
+             </div>  
+              &nbsp;<button type="submit" class="submit-btn">submit</button>  
+      </form> 
+      <br/>
+
+    </div>  

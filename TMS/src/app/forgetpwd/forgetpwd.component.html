@@ -1,0 +1,31 @@
+ 
+<div class="container">
+    <div class="login-wrapper">
+      <div class="image-container">
+        <img src="assets/forgetpwd.jpg" alt="Forget pwd">
+      </div>
+      <div class="form-container">
+        <h2>Forgot Password</h2>
+        <div *ngIf="errorMessage" class="error-box">
+          {{ errorMessage }}
+        </div>
+        <form (ngSubmit)="Forgetpwd()"> 
+          <div class="input-group">
+            <img src="assets/user.jpg" alt="username">&nbsp;
+            <input type="text"   [(ngModel)]="user.username"   [ngModelOptions]="{ standalone: true }" placeholder="user name "   required />
+          </div>
+          <div class="input-group">
+            <img src="assets/email.jpg" alt="emailid">&nbsp;
+            <input type="text"   [(ngModel)]="user.emailid"   [ngModelOptions]="{ standalone: true }"placeholder="email id"      required />
+          </div>
+           
+          <button type="submit" class="btn">submit</button>  
+        </form> 
+          <a (click)="goTologin()" class="link-button">Go Back(Login).</a>
+          
+       
+      </div>
+</div>
+ 
+ 
+

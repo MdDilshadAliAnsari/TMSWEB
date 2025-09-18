@@ -1,0 +1,43 @@
+ 
+<div *ngIf="errorMessage" class="error-box">
+    {{ errorMessage }}
+  </div>
+   
+    <div *ngIf="taskList"> 
+      <div class="container">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4"> 
+           <div class="ticket-sidebar">
+        <div class="border p-4 rounded shadow col-span-2">
+          <button type="button" (click)="goToAllticketPage()" class="btn-back">← Back</button>&nbsp; 
+          <div class="email-preview">  
+            <h4 class="font-semibold">Other Contacts</h4>  
+
+            <div class="table-wrapper"  *ngIf="!isLoading">
+                <table class="table-custom">
+               <thead>
+                 <tr>
+                    
+                     <th>Name</th> 
+                     <th>Email ID</th> 
+                 </tr>
+               </thead>
+               <tbody>
+                 <tr *ngFor="let item of taskList;">
+                  
+                 <td>{{ getUsername(item) }}</td>
+                 <td> {{ item }}</td> 
+                 </tr>
+               </tbody>
+             </table>
+          </div>
+        </div> 
+      
+      
+      </div> 
+    </div>
+  </div> 	   
+  
+  <div *ngIf="isLoading" class="loader-container">
+    <div class="spinner"></div>
+    <p>Loading...</p>
+  </div>

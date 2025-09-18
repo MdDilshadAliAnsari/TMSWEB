@@ -1,0 +1,32 @@
+<div *ngIf="errorMessage" class="error-box">
+  {{ errorMessage }}
+</div>   
+<div class="ticket-card" *ngFor="let ticket of tickets">
+    <div class="ticket-header"  *ngIf="!isLoading">
+      <div class="avatar"></div>
+      <div class="ticket-info">
+        <span class="ticket-user">
+          Ticket from <strong>{{ ticket.user }}</strong> was {{ ticket.status }}
+        </span>
+        <span class="ticket-date"> · {{ ticket.date }}</span>
+      </div>
+    </div>
+  
+    <div class="ticket-body">
+      <span class="ticket-id">#{{ ticket.id }}</span>
+      <span class="ticket-title">{{ ticket.title }}</span>
+    </div>
+  
+    <div class="ticket-actions">
+      <a href="#" class="disabled-link">Reply</a>
+      <span>·</span>
+      <a href="#" (click)="addComment(ticket.mainId); $event.preventDefault()">Comment</a>
+      <span>·</span>
+      <a href="#" (click)="changeStatus(ticket.mainId); $event.preventDefault()">Re-open Ticket</a>
+    </div>
+  </div>
+
+  <div *ngIf="isLoading" class="loader-container">
+    <div class="spinner"></div>
+    <p>Loading...</p>
+  </div>

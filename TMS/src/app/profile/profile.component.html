@@ -1,0 +1,24 @@
+ 
+ <div *ngIf="userDetails" class="profile-card">
+    <div class="profile-title">User Profile</div>
+    <div *ngIf="errorMessage" class="error-box">
+      {{ errorMessage }}
+    </div>
+    <div class="profile-field">
+        <strong>Name:</strong> <span>{{ userDetails.fullName }}</span>
+      </div>
+      <div class="profile-field">
+        <strong>Role:</strong> <span>{{ userDetails.role }}</span>
+      </div>
+      <div class="profile-field">
+        <strong>User Name:</strong> <span>{{ userDetails.userName }}</span>
+      </div>
+      <div class="profile-field">
+        <strong>Email:</strong> <span>{{ userDetails.emailId }}</span>
+      </div>
+      <div class="profile-field">
+        <strong>Mobile:</strong> <span>{{ userDetails.mobileNo }}</span>
+      </div>
+  </div>
+
+   

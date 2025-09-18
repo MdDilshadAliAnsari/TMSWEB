@@ -1,0 +1,53 @@
+<div class="edit-profile-card">
+  <!-- Error Message -->
+  <div *ngIf="errorMessage" class="error-box">
+    {{ errorMessage }}
+  </div><br/>
+<form [formGroup]="form" (ngSubmit)="updateUser()">
+  <div class="EditProfile-field strong">
+    <label>First Name&nbsp;&nbsp;:&nbsp;</label>
+    <input type="text" formControlName="firstname">
+  </div>
+
+  <div class="EditProfile-field strong">
+    <label>Last Name&nbsp;&nbsp;&nbsp;:&nbsp;</label>
+    <input type="text" formControlName="lastname">
+  </div>
+
+  <div class="EditProfile-field strong">
+    <label>Role&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;</label>
+    <select formControlName="roleid">
+      <option value="">-- Select Role --</option>
+      <option *ngFor="let role of roles" [value]="role.roleid">{{ role.rolename }}</option>
+    </select>
+  </div>
+
+  <div class="EditProfile-field strong">
+    <label>User Name&nbsp;&nbsp;:&nbsp;</label>
+    <input type="text" formControlName="username">
+  </div>
+
+  <div class="EditProfile-field strong">
+    <label>Email ID&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;:&nbsp;</label>
+    <input type="email" formControlName="emailid">
+    <div *ngIf="form.get('emailid')?.invalid && form.get('emailid')?.touched">
+      <small *ngIf="form.get('emailid')?.errors?.['required']">Email is required</small>
+      <small *ngIf="form.get('emailid')?.errors?.['pattern']">Invalid email format</small>
+    </div>
+  </div>
+
+  <div class="EditProfile-field strong">
+    <label>Mobile No.&nbsp;&nbsp;:&nbsp;</label>
+    <input type="text" formControlName="mobileno">
+    <div *ngIf="form.get('mobileno')?.invalid && form.get('mobileno')?.touched">
+      <small *ngIf="form.get('mobileno')?.errors?.['required']">Mobile number is required</small>
+      <small *ngIf="form.get('mobileno')?.errors?.['pattern']">Mobile must be 10 digits</small>
+    </div>
+  </div>
+
+  <div class="EditProfile-field strong">
+    <button type="button" (click)="goToUserPage()" class="btn-back">← Back</button>&nbsp;&nbsp;&nbsp;&nbsp; 
+    <button type="submit" class="submit-btn" >Update</button>
+  </div>
+</form>
+</div>

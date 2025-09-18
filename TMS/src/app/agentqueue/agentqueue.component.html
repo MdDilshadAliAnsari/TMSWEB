@@ -1,0 +1,26 @@
+<div class="board"  *ngIf="!isLoading">
+  <div class="column" *ngFor="let col of columns">
+    <h3 [style.color]="col.color">
+      {{ col.title }} <span *ngIf="tickets[col.key]?.length">({{ tickets[col.key].length }})</span>
+    </h3>
+
+    <div class="ticket" *ngFor="let t of tickets[col.key]">
+      <div class="ticket-title">{{ t.title }}</div>
+      <div class="ticket-meta">
+        #{{ t.id }} · {{ getUsername(t.user).split('[')[0]  }}
+      </div>
+      <div class="ticket-date">
+        📅 {{ t.date | date: 'dd/MMM/yyyy HH:MM'  }}
+      </div>
+      <button class="ticket-btn">{{ t.status }}</button>
+    </div>
+
+    <div class="empty" *ngIf="tickets[col.key].length === 0">
+      No tickets in this Queue
+    </div>
+  </div>
+</div>
+<div *ngIf="isLoading" class="loader-container">
+  <div class="spinner"></div>
+  <p>Loading...</p>
+</div>

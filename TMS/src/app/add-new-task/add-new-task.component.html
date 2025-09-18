@@ -1,0 +1,48 @@
+ 
+        <div class="container">
+            <div *ngIf="errorMessage" class="error-box">
+                {{ errorMessage }}
+                </div><br> 
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4"> 
+             <div class="ticket-sidebar">
+            <!-- Ticket Properties -->
+            <div class="border p-4 rounded shadow col-span-1">  
+                <h4 class="font-semibold" style="background-color:burlywood;">ADD NEW TASK PROCESS</h4> 
+               Task Name &nbsp;&nbsp;&nbsp;:&nbsp; <input type="text"   [(ngModel)]="TaskName"   placeholder="Enter text" class="rich-text-look" style="width:200px;height:20px;"  />
+               <br>
+               Project  &nbsp;&nbsp;&nbsp; &nbsp; &nbsp;&nbsp; :&nbsp;
+               <select [(ngModel)]="projectselecteddropdown     " name="projectname">
+                 <option *ngFor="let item of projectdropdownlist" [value]="item.projectid">
+                   {{ item.projectname }} 
+                 </option>
+               </select> 
+               <br>
+               Category  &nbsp; &nbsp;&nbsp;&nbsp;   :&nbsp;
+               <select [(ngModel)]="Catselecteddropdown     " name="name">
+                 <option *ngFor="let item of Catdropdownlist" [value]="item.taskcategoryid">
+                   {{ item.name }} 
+                 </option>
+               </select>  
+               <br>
+               Priority  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &nbsp;  :&nbsp;
+               <select [(ngModel)]="PRIORITYselecteddropdown" name="name">
+                 <option *ngFor="let item of PRIORITYdropdownlist" [value]="item.taskspriorityid">
+                   {{ item.name }} 
+                 </option>
+               </select> 
+               <br>
+               Due Date  &nbsp;&nbsp; &nbsp;&nbsp;&nbsp;:&nbsp; 
+               <input type="date"  [(ngModel)]="DueDate"   placeholder="Date format [mm/dd/yyyy]" class="rich-text-look" style="width:200px;height:20px;"  />
+               <br> <br><button type="button" (click)="goToAllticketPage()" class="btn-back">← Back</button>&nbsp; 
+                &nbsp;&nbsp;&nbsp; 
+                <button class="bg-blue-500 text-white px-4 py-1 rounded text-sm" (click)="submitNewTask()" >Submit</button>
+              </div> 
+          </div>  
+          </div> 
+        
+        
+        </div> 
+ 
+   
+ 
+

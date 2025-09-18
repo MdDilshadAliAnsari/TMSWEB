@@ -1,0 +1,28 @@
+<div class="container">
+    <!-- role.component.html -->
+    <div *ngIf="errorMessage" class="error-box">{{ errorMessage }}</div>
+    
+    <div class="table-wrapper">
+    <table *ngIf="Mastercategory.length > 0; else noRoles" class="table-custom">
+      <thead>
+        <tr>
+          <th style="display: none;">Role ID</th>
+          <th>TASK CATEGORY TYPE NAME</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let Category of Mastercategory">
+          <td style="display: none;">{{ Category.taskcategoryid }}</td>
+          <td>{{ Category.name }}</td>
+        </tr>
+      </tbody>
+    </table>
+    
+    <ng-template #noRoles>
+      <p>No TASK CATEGORY TYPE  found.</p>
+    </ng-template>
+    </div>
+    
+    
+      
+    

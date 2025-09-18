@@ -1,0 +1,56 @@
+ 
+<div class="container">
+    <div class="login-wrapper">
+      <div class="image-container">
+        <img src="assets/signup.jpg" alt="Sign Up illustration">
+      </div>
+      <div class="form-container">
+        <h2>Sign up</h2>
+        <div *ngIf="errorMessage" class="error-box">
+          {{ errorMessage }}
+        </div>
+        <form   (ngSubmit)="Register()" >  
+          <div class="input-group">
+            <img src="assets/fname.jpg" alt="firstname"> &nbsp;
+            <input type="text"   [(ngModel)]="user.firstname"   [ngModelOptions]="{ standalone: true }" placeholder="First Name"   required />
+          
+          </div>
+          <div class="input-group">
+            <img src="assets/lname.jpg" alt="lastname">&nbsp;
+            <input type="text"   [(ngModel)]="user.lastname"  [ngModelOptions]="{ standalone: true }" placeholder="Last Name"      required />
+          </div>
+          <div class="input-group">
+            <img src="assets/email.jpg" alt="emailid">&nbsp;
+            <input type="text"   [(ngModel)]="user.emailid"   [ngModelOptions]="{ standalone: true }"placeholder="email id"      required />
+          </div>
+          <div class="input-group">
+            <img src="assets/mob.jpg" alt="mobileno">&nbsp;
+            <input type="text"   [(ngModel)]="user.mobileno"   [ngModelOptions]="{ standalone: true }" placeholder="mobile no"    required />
+          </div>
+          <div class="input-group">
+            <img src="assets/user.jpg" alt="username">&nbsp;
+            <input type="text"   [(ngModel)]="user.username"   [ngModelOptions]="{ standalone: true }" placeholder="user name "   required />
+          </div>
+          <div class="input-group">
+            <img src="assets/lock.jpg" alt="Password">&nbsp;
+            <input type="password"   [(ngModel)]="user.pwd"     [ngModelOptions]="{ standalone: true }"  placeholder="Password"   required />
+          </div>
+          <div class="input-group">
+            <img src="assets/relock.jpg" alt="Confirm Password">&nbsp;
+            <input
+            type="password"
+            [(ngModel)]="repwd" [ngModelOptions]="{ standalone: true }"   placeholder="Confirm Password"  required />   
+          </div>
+          <div class="remember">
+            <input type="checkbox" id="termncondition"  [(ngModel)]="acceptedTerms" name="terms" />
+            <label for="remember">Accept all term & condition</label>
+          </div> 
+          <button type="submit" class="btn">Submit in</button>  
+       
+        </form>
+        <a (click)="goTologin()" class="link-button">Go Back(Login).</a>
+      </div>
+</div>
+ 
+ 
+

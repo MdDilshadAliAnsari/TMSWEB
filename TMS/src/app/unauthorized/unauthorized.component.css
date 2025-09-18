@@ -1,0 +1,166 @@
+:root {
+    --bg: #0b1020;
+    --card: rgba(255,255,255,0.08);
+    --text: #e6e8f0;
+    --muted: #aab1c6;
+    --accent: #6aa6ff;
+    --accent-2: #7c5cff;
+    --ring: rgba(106,166,255,0.45);
+    --shadow: 0 20px 40px rgba(0,0,0,0.35);
+  }
+  
+  /* Light mode override if user prefers */
+  @media (prefers-color-scheme: light) {
+    :root {
+      --bg: #f6f7fb;
+      --card: rgba(255,255,255,0.9);
+      --text: #101424;
+      --muted: #4b5568;
+      --accent: #3b82f6;
+      --accent-2: #8b5cf6;
+      --ring: rgba(59,130,246,0.35);
+      --shadow: 0 20px 40px rgba(16,20,36,0.12);
+    }
+  }
+  
+  .unauth-wrap {
+    position: relative;
+    min-height: 100dvh;
+    display: grid;
+    place-items: center;
+    padding: 24px;
+    background:
+      radial-gradient(1200px 800px at 20% 10%, rgba(124,92,246,0.18), transparent 60%),
+      radial-gradient(1000px 700px at 80% 90%, rgba(59,130,246,0.18), transparent 60%),
+      var(--bg);
+    overflow: hidden;
+    isolation: isolate;
+  }
+  
+  /* floating background blobs */
+  .bg-orb {
+    position: absolute;
+    filter: blur(40px);
+    opacity: 0.35;
+    z-index: -1;
+  }
+  .orb-1 {
+    width: 520px; height: 520px; border-radius: 50%;
+    background: radial-gradient(circle at 30% 30%, var(--accent), transparent 60%);
+    top: -120px; left: -120px;
+    animation: float1 12s ease-in-out infinite;
+  }
+  .orb-2 {
+    width: 440px; height: 440px; border-radius: 50%;
+    background: radial-gradient(circle at 70% 70%, var(--accent-2), transparent 60%);
+    bottom: -100px; right: -140px;
+    animation: float2 14s ease-in-out infinite;
+  }
+  
+  @keyframes float1 {
+    0%,100% { transform: translate(0,0) scale(1); }
+    50% { transform: translate(20px, -10px) scale(1.05); }
+  }
+  @keyframes float2 {
+    0%,100% { transform: translate(0,0) scale(1); }
+    50% { transform: translate(-15px, 20px) scale(1.08); }
+  }
+  
+  .card {
+    width: min(560px, 92vw);
+    padding: 32px 28px;
+    background: var(--card);
+    backdrop-filter: blur(10px) saturate(120%);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 24px;
+    box-shadow: var(--shadow);
+    text-align: center;
+  }
+  
+  .icon-wrap {
+    width: 82px; height: 82px;
+    margin: 0 auto 16px;
+    border-radius: 20px;
+    display: grid; place-items: center;
+    background: linear-gradient(135deg, rgba(106,166,255,0.22), rgba(124,92,246,0.22));
+    border: 1px solid rgba(255,255,255,0.18);
+    position: relative;
+    box-shadow: 0 0 0 8px var(--ring);
+    animation: pulseRing 2.2s ease-out infinite;
+  }
+  
+  @keyframes pulseRing {
+    0% { box-shadow: 0 0 0 8px var(--ring); }
+    70% { box-shadow: 0 0 0 16px rgba(106,166,255,0); }
+    100% { box-shadow: 0 0 0 8px var(--ring); }
+  }
+  
+  .icon-lock {
+    width: 40px; height: 40px;
+    fill: var(--text);
+    opacity: 0.9;
+  }
+  
+  h1 {
+    margin: 10px 0 6px;
+    font-size: clamp(20px, 2.6vw, 28px);
+    line-height: 1.2;
+    color: var(--text);
+    letter-spacing: 0.2px;
+  }
+  
+  p {
+    margin: 0 0 18px;
+    color: var(--muted);
+    font-size: 14.5px;
+  }
+  
+  .actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 8px;
+  }
+  
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px 14px;
+    border-radius: 12px;
+    font-weight: 600;
+    text-decoration: none;
+    border: 1px solid transparent;
+    transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.2s;
+    user-select: none;
+    will-change: transform;
+  }
+  
+  .btn:active { transform: translateY(1px) scale(0.99); }
+  
+  .btn.primary {
+    background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    color: white;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.18);
+  }
+  
+  .btn.primary:hover {
+    filter: brightness(1.05);
+  }
+  
+  .btn.ghost {
+    background: transparent;
+    color: var(--text);
+    border-color: rgba(255,255,255,0.28);
+  }
+  
+  .btn.ghost:hover {
+    background: rgba(255,255,255,0.08);
+  }
+  
+  /* Small screens: stack buttons */
+  @media (max-width: 440px) {
+    .actions { grid-template-columns: 1fr; }
+  }
+  

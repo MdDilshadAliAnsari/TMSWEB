@@ -1,0 +1,8 @@
+{
+    "/api": {
+      "target": "http://49.50.68.178:8081/",
+      "secure": false,
+      "changeOrigin": true,
+      "logLevel": "debug"
+    }
+  }

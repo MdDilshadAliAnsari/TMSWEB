@@ -1,0 +1,150 @@
+.dashboard {
+    font-family: 'Segoe UI', sans-serif;
+    padding: 20px;
+  }
+  
+  .kpi-container {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+  
+  .kpi-box {
+    background: #f55353;
+    color: #fff;
+    flex: 1;
+    padding: 10px;
+    border-radius: 10px;
+    text-align: center;
+  }
+  
+  .kpi-box h4 {
+    font-size: 14px;
+    margin-bottom: 10px;
+  }
+  
+  .kpi-value {
+    font-size: 20px;
+    font-weight: bold;
+  }
+  
+  .tile-row {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+  
+  .tile {
+    flex: 1;
+    background: #e7fafa;
+    padding: 15px;
+    border-radius: 10px;
+    text-align: center;
+  }
+  
+  .today .count {
+    font-size: 30px;
+    color: #00b4b6;
+    margin: 10px 0;
+  }
+  
+  .status-bar {
+    text-align: left;
+    margin: 10px 0;
+  }
+  
+  .status-bar span {
+    display: block;
+    font-weight: bold;
+  }
+  
+  .bar {
+    height: 20px;
+    color: #fff;
+    text-align: center;
+    line-height: 20px;
+    border-radius: 5px;
+    margin-top: 5px;
+  }
+  .New {
+    background-color:  Green;
+  }
+  .in-progress {
+    background-color: #00b4b6;
+  }
+  .solved {
+    background-color: blue;
+  } 
+ 
+  .Closed {
+    background-color: Red;
+  }
+  
+  .solvers ul {
+      font-size: 12px;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  
+  .solvers li {
+    margin: 8px 0;
+    text-align: le;
+  }
+  
+  .chart-box {
+    background: #f9f9f9;
+    padding: 20px;
+    border-radius: 10px;
+  }
+  
+  canvas {
+    width: 100%;
+    height: 250px;
+    background-color: #fff;
+    border: 1px solid #ccc;
+    border: 1px solid #e0e0e0;
+    background-color: #ffffff;
+  }
+    
+  .chart-container {
+    background-color: #f9f9f9;
+    padding: 20px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    text-align: center;
+  }
+ 
+  .custom-separator {
+    border: none;
+    height: 1px;
+    background-color: #ccc;
+    margin: 5px 0;
+  }
+
+  
+
+/* --===================Loading Component======================= */
+
+.loader-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 200px;
+}
+
+.spinner {
+  border: 8px solid #f3f3f3; /* Light gray */
+  border-top: 8px solid #3498db; /* Blue */
+  border-radius: 50%;
+  width: 50px;
+  height: 50px;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}

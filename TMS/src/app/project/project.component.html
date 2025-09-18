@@ -1,0 +1,28 @@
+<div class="container">
+    <!-- role.component.html -->
+    <div *ngIf="errorMessage" class="error-box">{{ errorMessage }}</div>
+    
+    <div class="table-wrapper">
+    <table *ngIf="Masterproject.length > 0; else noRoles" class="table-custom">
+      <thead>
+        <tr>
+          <th style="display: none;">Role ID</th>
+          <th>TASK PROJECT TYPE NAME</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let Project of Masterproject">
+          <td style="display: none;">{{ Project.projectid }}</td>
+          <td>{{ Project.projectname }}</td>
+        </tr>
+      </tbody>
+    </table>
+    
+    <ng-template #noRoles>
+      <p>No PROJECT  found.</p>
+    </ng-template>
+    </div>
+    
+    
+      
+    

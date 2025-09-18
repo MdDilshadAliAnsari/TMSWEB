@@ -1,0 +1,27 @@
+<div class="container">
+<!-- role.component.html -->
+<div *ngIf="errorMessage" class="error-box">{{ errorMessage }}</div>
+
+<div class="table-wrapper">
+<table *ngIf="roles.length > 0; else noRoles" class="table-custom">
+  <thead>
+    <tr>
+      <th style="display: none;">Role ID</th>
+      <th>Role Name</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let role of roles">
+      <td style="display: none;">{{ role.roleid }}</td>
+      <td>{{ role.rolename }}</td>
+    </tr>
+  </tbody>
+</table>
+
+<ng-template #noRoles>
+  <div class="no-roles-container">  <p>No Roles found.</p></div> 
+</ng-template>
+</div>
+
+
+  

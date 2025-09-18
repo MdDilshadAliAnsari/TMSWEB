@@ -1,0 +1,150 @@
+/* Base */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+.container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 40px;
+}
+
+.login-wrapper {
+  display: flex;
+  max-width: 1000px;
+  width: 100%;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+}
+
+.image-container {
+  flex: 1;
+  min-width: 300px;
+  padding: 20px;
+  text-align: center;
+}
+
+.image-container img {
+  max-width: 100%;
+  height: auto;
+}
+
+.form-container {
+  flex: 1;
+  min-width: 300px;
+  padding: 20px;
+}
+
+.form-container h2 {
+  font-size: 32px;
+  margin-bottom: 20px;
+  font-weight: bold;
+}
+
+.input-group {
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid #ccc;
+  margin-bottom: 20px;
+}
+
+.input-group .icon {
+  margin-right: 10px;
+  color: #333;
+}
+
+.input-group input {
+  border: none;
+  outline: none;
+  width: 100%;
+  padding: 10px 0;
+  font-size: 16px;
+}
+
+.remember {
+  display: flex;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.remember input {
+  margin-right: 10px;
+}
+
+.btn {
+  width: 100%;
+  padding: 10px;
+  background-color: #5b9bd5;
+  color: #fff;
+  border: none;
+  font-size: 18px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.create-account {
+  margin-top: 10px;
+  text-align: center;
+}
+
+.login-with {
+  margin: 15px 0;
+  text-align: center;
+}
+
+.social-login {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+
+.social {
+  width: 40px;
+  height: 40px;
+  border: none;
+  color: #fff;
+  border-radius: 50%;
+  font-size: 18px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+}
+
+.link-button {
+  background: none;
+  border: none;
+  color: blue;
+  text-decoration: underline;
+  cursor: pointer; /* 👈 this shows hand on hover */
+  font-size: 1rem;
+}
+.link-button:hover {
+  color: darkblue;
+}
+
+.social.fb { background-color: #3b5998; }
+.social.tw { background-color: #1da1f2; }
+.social.google { background-color: #db4437; }
+
+@media screen and (max-width: 768px) {
+  .login-wrapper {
+    flex-direction: column;
+  }
+
+  .form-container {
+    padding: 10px;
+  }
+}
+.error-box {
+  color: #fff;
+  background-color: #e53935;
+  padding: 10px;
+  border-radius: 5px;
+  margin-top: 10px;
+}

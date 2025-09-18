@@ -1,0 +1,171 @@
+<div class="dashboard-container" *ngIf="!isLoading">
+    <!-- Ticket Response Trends -->
+    <div class="card trends">
+      <h4>Ticket Response Trends</h4> 
+        <canvas #chartCanvas width="700" height="200"></canvas>
+      </div>
+      
+<!-- ============================================================================== -->
+     <!-- Live Traffic -->
+     <div class="live-traffic-container">
+      <div class="header">
+        <strong>Live Traffic</strong>
+        <span>Last 1 hour Responses</span>
+      </div>
+    
+      <div class="gauges">
+        <div class="gauge-item">
+          <div class="gauge gauge-incoming">
+            <div class="needle" [style.transform]="getNeedleRotation(incoming)"></div>
+          </div>
+          <div class="label">0</div>
+          <div class="label max">50</div>
+          <div class="value incoming">{{ incoming }}</div>
+          <div class="text">Incoming</div>
+        </div>
+    
+        <div class="gauge-item">
+          <div class="gauge gauge-outgoing">
+            <div class="needle" [style.transform]="getNeedleRotation(outgoing)"></div>
+          </div>
+          <div class="label">0</div>
+          <div class="label max">50</div>
+          <div class="value outgoing">{{ outgoing }}</div>
+          <div class="text">Outgoing</div>
+        </div>
+      </div>
+    </div>
+   
+<!-- ============================================================================== -->
+
+
+<!-- unassigned-tickets.component.html -->
+<div class="unassigned-tickets-container">
+  <div class="header">Unassigned Tickets</div>
+  <div class="stats">
+    <div class="stat-item">
+      <span class="icon"> 👤+ </span>
+      <span class="number">{{ data.totalUnassigned }}</span>
+      <span>Total Unassigned</span>
+    </div>
+
+    <div class="arrow"> <b>➔</b></div>
+
+    <div class="stat-item orange">
+      <span class="number">{{ data.unassignedOnHold }}</span>
+      <span>Unassigned On Hold</span>
+    </div>
+
+    <div class="arrow">&nbsp; <b>➔&nbsp;</b></div>
+
+    <div class="stat-item blue">
+      <span class="number">{{ data.unassignedOpen }}</span>
+      <span>Unassigned Open</span>
+    </div>
+
+    <div class="clock-stat">
+      <span class="icon">⏰</span>
+      <span class="number">{{ data.dueInOneHour }}</span>
+      <span class="label">Due in 1 hour</span>
+    </div>
+
+    <div class="overdue-stat">
+      <span class="icon">⏳</span>
+      <span class="number">{{ data.overdue }}</span>
+      <span class="label">Overdue</span>
+    </div>
+  </div>
+</div>
+
+<div class="Happiness-container">
+  <div class="header">
+    <strong>Customer Happiness Rating</strong><br> 
+  </div> 
+  <span> <img src="https://twemoji.maxcdn.com/v/latest/72x72/1f60a.png" alt="smiley face" width="24" height="24">
+    99.9%  Good</span>
+</div>
+
+<!-- ============================================================================== -->
+
+<div class="MostThread-tickets-container1"> 
+  <div class="card" style="height: 200px;overflow-y: auto;border: 1px solid #ccc;padding: 10px;">
+    <!-- Header -->
+    <div class="card-header">
+      <span class="title">Customers ({{ Customers.length }})</span>
+      <span class="dropdown">All Channels ▼</span>
+    </div>
+  
+    <!-- Table Header -->
+    <div class="table-header">
+      <span class="agents-label">AGENTS</span>
+      <span class="icon">🔗</span>
+      <span class="icon">⏱</span>
+      <span class="icon red">⏳</span>
+    </div>
+  
+    <!-- Table Body -->
+    <div class="table-row" *ngFor="let cust of Customers"  >
+      <div class="agent-info">
+        <div class="avatar">{{ cust.initials }}</div>
+        <span class="agent-name">{{ cust.name }}</span>
+      </div>
+      <span>{{ cust.col1 }}</span>
+      <span>{{ cust.col2 }}</span>
+      <span>{{ cust.col3 }}</span>
+    </div>
+  </div>
+  
+ 
+
+  <div class="card" style="height: 200px;overflow-y: auto;border: 1px solid #ccc;padding: 10px;">
+    <!-- Header -->
+    <div class="card-header">
+      <span class="title">Developer ({{ Developers.length }})</span>
+      <span class="dropdown">All Channels ▼</span>
+    </div>
+  
+    <!-- Table Header -->
+    <div class="table-header">
+      <span class="agents-label">AGENTS</span>
+      <span class="icon">🔗</span>
+      <span class="icon">⏱</span>
+      <span class="icon red">⏳</span>
+    </div>
+  
+    <!-- Table Body -->
+    <div class="table-row" *ngFor="let Dev of Developers">
+      <div class="agent-info">
+        <div class="avatar">{{ Dev.initials }}</div>
+        <span class="agent-name">{{ Dev.name }}</span>
+      </div>
+      <span>{{ Dev.col1 }}</span>
+      <span>{{ Dev.col2 }}</span>
+      <span>{{ Dev.col3 }}</span>
+    </div>
+  </div>
+</div>
+
+<div class="Task" style="height: 200px;overflow-y: auto;border: 1px solid #ccc;padding: 10px;">
+  <!-- Header -->
+  <div class="card-header">
+    <span class="title">Most Thread Ticket ({{ TopTask.length }})</span>
+    <span class="dropdown">All Channels ▼</span>
+  </div> 
+  <!-- Table Body -->
+  <div class="Task-row"  > 
+    <ul>
+      <li *ngFor="let tsk of TopTask"> #{{ tsk.initials }} : {{ tsk.name }}</li>
+    </ul>
+      <!-- <span class="agent-name">{{ tsk.initials }} {{ tsk.name }}</span>  -->
+  </div>
+</div>
+
+
+   
+  </div>
+  
+
+  <div *ngIf="isLoading" class="loader-container">
+    <div class="spinner"></div>
+    <p>Loading...</p>
+  </div>

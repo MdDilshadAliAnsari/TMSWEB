@@ -1,0 +1,21 @@
+<div class="ticket-sidebar" *ngIf="!isLoading">
+    <div *ngIf="errorMessage" class="error-box">
+        {{ errorMessage }}
+    </div>
+  <button type="button" (click)="goToAllticketPage()" class="btn-back">← Back</button>&nbsp;   
+  <button type="button" (click)="DownloadDoc('TaskTemplate.xlsx')" class="btn-back"> <b>⭳</b> Download template </button>       &nbsp;  
+ 
+<p style=" padding: 1px 2px;border-radius: 4px;background: yellow; color: red; font-size: 10px;font-weight: bold;"><marquee>Note: kindly download template and prepare your data accordingly and upload for bulk insertion!!! </marquee></p>
+ 
+ <form (ngSubmit)="onUpload()" enctype="multipart/form-data">
+    <label>Upload File for Task Create:</label><br /> 
+    <input  class="btn-back" type="file" (change)="onFileSelected($event)" />&nbsp;&nbsp; 
+    <button class="bg-blue-500 text-white px-4 py-1 rounded text-sm" type="submit">Upload</button>
+  </form>
+
+</div>
+
+<div *ngIf="isLoading" class="loader-container">
+  <div class="spinner"></div>
+  <p>Loading...</p>
+</div>

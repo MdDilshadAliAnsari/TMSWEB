@@ -1,0 +1,25 @@
+<!-- Hamburger Button (shown only on mobile) -->
+<button class="hamburger" (click)="toggle()">☰</button>
+
+<!-- Side Nav -->
+<nav class="side-nav" [class.open]="isOpen"> 
+  <div class="menu-container">
+  <button class="close-btn" (click)="close()">x</button><br/> <br/> 
+
+  <ul class="menu">
+    <li *ngFor="let item of menuList">
+      <a [routerLink]="item.url" *ngIf="!item.subMenus || item.subMenus.length === 0">
+        {{ item.text }}
+      </a> 
+      <div *ngIf="item.subMenus && item.subMenus.length > 0" class="arrow">  
+        <span>{{ item.text }} ⯈</span>
+        <ul>
+          <li *ngFor="let sub of item.subMenus">
+            <a [routerLink]="sub.url">{{ sub.text }}</a>
+          </li>
+        </ul>
+      </div>
+    </li>
+  </ul> 
+</div>
+</nav>

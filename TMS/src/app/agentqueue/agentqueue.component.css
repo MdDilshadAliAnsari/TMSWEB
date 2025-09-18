@@ -1,0 +1,86 @@
+.board {
+  display: flex;
+  gap: 0.5rem;
+  padding: 0.5rem;
+  overflow-x: auto;
+}
+
+.column {
+  background: #f8f9fa;
+  flex: 1;
+  min-width: 175px;
+  border-radius: 6px;
+  padding: 0.5rem;
+}
+
+.column h3 {
+  margin: 0 0 0.5rem;
+  font-size: 12px;
+}
+
+.ticket {
+  background: white;
+  border-radius: 6px;
+  padding: 0.5rem;
+  margin-bottom: 0.5rem;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+.ticket-title {
+  font-weight: bold;
+  font-size: 10px;
+}
+
+.ticket-meta {
+  font-size: 10px;
+  color: #555;
+}
+
+.ticket-date {
+  font-size:10px;
+  margin: 0.25rem 0;
+}
+
+.ticket-btn {
+  background:  yellowgreen;
+  border: none;
+  padding: 0.25rem 0.5rem;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.empty {
+  text-align: left;
+  font-size:10px;
+  color: blue;
+  margin-top: 0.5rem;
+}
+
+
+
+
+
+/* --===================Loading Component======================= */
+
+.loader-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 200px;
+}
+
+.spinner {
+  border: 8px solid #f3f3f3; /* Light gray */
+  border-top: 8px solid #3498db; /* Blue */
+  border-radius: 50%;
+  width: 50px;
+  height: 50px;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+

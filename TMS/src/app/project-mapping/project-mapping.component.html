@@ -1,0 +1,43 @@
+<div class="table-wrap">
+  <div *ngIf="errorMessage" class="error-box">
+    {{ errorMessage }}
+  </div><br/>
+    <b>Project Assignment</b>
+    <hr />
+    <table class="matrix">
+      <thead>
+        <tr>
+          <th>UserName</th>
+          <th *ngFor="let p of projectNames()">{{ p }}</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+  
+      <tbody>
+        <tr *ngFor="let u of users(); let i = index">
+          <td>{{ u.userName }}</td>
+  
+          <!-- ✅ checkbox per project -->
+          <td *ngFor="let p of projectNames()">
+            <input type="checkbox" [(ngModel)]="u.projects[p]" />
+          </td>
+  
+          <!-- ✅ update button -->
+          <td>
+            <button (click)="updateUser(u)">Update</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>  
+  </div>
+  
+
+    <app-message-box
+    type="confirm"
+    [title]="confirmTitle"
+    [message]="confirmMessage"
+    [show]="showConfirmBox"
+    (confirmed)="onConfirmUpdate($event)">
+  </app-message-box>
+
+  

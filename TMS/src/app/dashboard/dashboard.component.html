@@ -1,0 +1,100 @@
+<div class="dashboard" 	 *ngIf="!isLoading"> 
+    <!-- Top KPIs -->
+    <div class="kpi-container" >
+      <div class="kpi-box" >
+        <h4>First Response Time</h4>
+        <hr class="custom-separator">
+        <div class="kpi-value">{{ DashboardPart1[0].firstResponseTime }}</div>
+      </div>
+      <div class="kpi-box" >
+        <h4>Customer Satisfaction</h4>
+        <hr class="custom-separator">
+        <div class="kpi-value"  >{{ DashboardPart1[0].customerSatisfaction }}</div>
+      </div>
+      <div class="kpi-box"  >
+        <h4>Full Resolution Time</h4>
+        <hr class="custom-separator">
+        <div class="kpi-value">{{ DashboardPart1[0].fullResoltuionTime }}</div>
+      </div>
+      <div class="kpi-box">
+        <h4>Resolution in First Call</h4>
+        <hr class="custom-separator">
+        <div class="kpi-value">{{ DashboardPart1[0].resoltuionInFirstCall }}</div>
+      </div>
+    </div>
+  
+    <!-- Tickets Today -->
+ 
+    <div class="tile-row" >
+      <div class="tile today">
+        <h4>Today</h4>
+        <hr class="custom-separator">
+        <p class="count">{{ DashboardPart1[0].todayTicket }}</p>
+        <p><b>Tickets Submitted</b></p>
+      </div>
+  
+      <!-- Tickets Status -->
+      <div class="tile status"  >
+        <h4>Tickets by Status</h4>
+        <hr class="custom-separator">
+        <div class="status-bar">
+            <span>New</span>
+            <div class="bar New" style="width: 60%;" >{{ DashboardPart1[0].new }}</div>
+          </div>
+    
+        <div class="status-bar">
+          <span>In Progress</span> 
+          <div class="bar in-progress" style="width: 80%;">{{ DashboardPart1[0].inProgress }}</div>
+        </div>
+        <div class="status-bar">
+            <span>Re-Solved</span> 
+            <div class="bar solved" style="width: 60%;">{{ DashboardPart1[0].resolved }}</div>
+          </div>
+
+          <div class="status-bar" >
+            <span>Closed</span> 
+            <div class="bar Closed" style="width: 60%;">{{ DashboardPart1[0].closed }}</div>
+          </div>
+      </div> 
+      <!-- Top Ticket Solvers -->
+      <div class="tile solvers">
+        <h4>Top Ticket Solvers</h4>
+        <hr class="custom-separator">
+        <ul>
+          <li *ngFor="let ds2 of DashboardPart2">{{ds2.title}}</li>
+        </ul>
+      </div>
+
+      <!-- Ticket Category -->
+      <div class="tile solvers">
+        <h4>Ticket Category</h4>
+        <hr class="custom-separator">
+        <ul>
+        <li *ngFor="let ds3 of DashboardPart3">{{ds3.title}}</li>
+       </ul>
+      </div>
+
+       <!-- Ticket Project -->
+       <div class="tile solvers">
+        <h4>Ticket By Project</h4>
+        <hr class="custom-separator">
+        <ul><li *ngFor="let ds4 of DashboardPart4">{{ds4.title}}</li></ul>
+      </div>
+    </div>
+  
+    <!-- Graph -->
+    <div class="chart-box">
+  
+      <div class="chart-container">
+        <h3>Team Performance (Last 30 days)</h3> 
+        <canvas id="performanceCanvas" width="800" height="300"></canvas>
+      
+      </div>
+ 
+  
+  </div>
+  <div *ngIf="isLoading" class="loader-container">
+    <div class="spinner"></div>
+    <p>Loading...</p>
+  </div>
+

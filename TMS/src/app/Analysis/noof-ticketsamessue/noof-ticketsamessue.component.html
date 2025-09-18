@@ -1,0 +1,51 @@
+<div class="chart-container">
+  <h3>Tickets by Issue Type & Status</h3>
+
+  <div class="chart-content">
+    <!-- Y-Axis -->
+    <div class="y-axis">
+      <div *ngFor="let y of yTicks" class="y-tick">{{ y }}</div>
+    </div>
+
+    <!-- Bar Groups -->
+    <div class="bar-groups">
+      <div class="bar-group" *ngFor="let issue of issueData">
+
+        <div class="total-label">
+          Total:{{ getTotal(issue) }}
+        </div>
+        <!-- Vertical bars for each status -->
+          <!-- Y-axis values -->
+        <!-- <div class="y-axis">
+          <div *ngFor="let y of yTicks" class="y-tick">{{ y }}</div>
+        </div> -->
+        <div class="bar">
+          <ng-container *ngFor="let status of getStatusOrder()">
+            <div
+              class="bar-segment"
+              [style.height.%]="(issue.statuses[status] / maxValue) * 100"
+              [style.backgroundColor]="getStatusColor(status)"
+              [title]="status + ': ' + issue.statuses[status]"
+            >
+            <span class="bar-value" >
+              {{ issue.statuses[status]   }}
+            </span>
+          </div>
+          </ng-container>
+        </div>
+        <!-- Label below each group -->
+        <div class="group-label" class="group-label tooltip" >{{ issue.label  | initials }}
+          <span class="tooltip-text">{{ issue.label }}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Legend -->
+  <div class="legend">
+    <div class="legend-item" *ngFor="let status of getStatusOrder()">
+      <div class="legend-color" [style.backgroundColor]="getStatusColor(status)"></div>
+      {{ status }}
+    </div>
+  </div>
+</div><br>

@@ -1,0 +1,24 @@
+ <div class="chart-container">
+  <h3 class="chart-title">Avg. Mean Time to Resolve the Issue by Issue Type</h3>
+
+  <div class="chart-area">
+    <!-- Y-axis values -->
+    <div class="y-axis">
+      <div *ngFor="let y of yTicks" class="y-tick">{{ y }}</div>
+    </div>
+
+    <!-- Bars + X-axis -->
+    <div class="bars-wrapper">
+      <div class="bar" *ngFor="let item of issueData">
+        <div class="bar-value" [style.height.%]="(item.value / maxValue) * 100">
+          <span class="value-label">{{ item.value }}hr </span> 
+        </div>
+        <div class="label">{{ item.label }} </div>
+       
+      </div>
+     
+    </div>
+  </div>
+  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<label style="font-size: 12px;">Issue Type </label>
+</div><br>

@@ -1,0 +1,21 @@
+.parent {
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* 2 equal-width columns */
+    gap: 20px; /* space between components */
+   
+  }
+  
+  .child {
+    border: 1px solid #333; /* optional styling */
+    padding: 10px;
+    box-sizing: border-box;
+    background-color: rgb(174, 231, 247);
+  }
+  
+  /* Make it 1 per row on small screens */
+  @media (max-width: 768px) {
+    .parent {
+      grid-template-columns: 1fr;
+    }
+  }
+  

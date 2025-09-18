@@ -1,0 +1,75 @@
+
+<div *ngIf="errorMessage" class="error-box">
+  {{ errorMessage }}
+</div>
+ 
+  <div *ngIf="taskDetails"> 
+    <div class="container">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4"> 
+         <div class="ticket-sidebar">
+        <!-- Ticket Properties -->
+        <div class="border p-4 rounded shadow col-span-1"> 
+            <div class="flex justify-between items-center mb-3">
+            <h2 class="text-lg font-bold">#{{ taskDetails[0].task.taskserialno }} - {{ taskDetails[0].task.description }}</h2>
+           </div>
+           <!-- Key Information -->
+          <div>
+            <h4 class="font-semibold" style="background-color:burlywood;">CHANGE TASK STATUS PROCESS</h4> 
+            <p> Staus&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;: <b>{{ this.taskDetails[0].status }}</b></p> 
+            <p><strong>Change Status&nbsp; &nbsp;&nbsp;&nbsp;:&nbsp;</strong> 
+              <select [(ngModel)]="Statusselecteddropdown" name="status">
+                <option *ngFor="let item of Statusdropdownlist" [value]="item.statusid">
+                  {{ item.name }} 
+                </option>
+              </select>
+             
+               <!-- Action Buttons --> 
+               &nbsp;&nbsp;&nbsp;<button class="bg-blue-500 text-white px-4 py-1 rounded text-sm" (click)="submitStatus()">Submit</button>
+            </p> 
+           
+          </div>
+
+           <h4 class="font-semibold">Ticket Properties </h4>
+          <p class="text-sm font-medium">{{ taskDetails[0].projectName }} - {{ taskDetails[0].categoryName }}</p>
+          
+          <!-- Contact Info -->
+          <div class="mb-4">
+            <h4 class="font-semibold">Contact Info</h4>
+            <p class="text-sm font-medium">{{ getUsername(taskDetails[0].senderEmail) }}</p>
+            <p class="text-xs text-gray-600">{{ taskDetails[0].senderEmail }}</p>
+          </div>
+    
+            <!-- Contact Info -->
+            <div class="mb-4">
+              <h4 class="font-semibold">Created on</h4>
+              <p class="text-sm font-medium">{{ taskDetails[0].task.createdon | date: 'dd/MMM/yyyy HH:MM'  }}</p> 
+            </div>
+          
+    
+             
+        </div>
+    
+    
+    
+    
+      </div>  
+      <div class="border p-4 rounded shadow col-span-2">
+        <button type="button" (click)="goToAllticketPage()" class="btn-back">← Back</button>&nbsp; 
+        <div class="email-preview">  
+          <h4 class="font-semibold">Task Status Work flow</h4> 
+
+          <ul class="status-list">
+            <li *ngFor="let item of taskList">
+              <div class="status-box">
+                <div class="arrow-up"></div>
+                    {{ item }}
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div> 
+    
+    
+    </div> 
+  </div>
+</div>

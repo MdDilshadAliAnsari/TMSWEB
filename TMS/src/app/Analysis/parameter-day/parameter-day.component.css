@@ -1,0 +1,35 @@
+
+
+
+.radio-group {
+  display: flex;
+  gap: 1rem;              /* space between radio items */
+  align-items: left;    /* vertically center radio + label */
+  flex-wrap: wrap;        /* wrap to next line on small screens */
+  padding: 0.25rem 0;
+}
+
+.radio-item {
+  font-size: 12px; 
+  font-weight: bold; 
+  display: inline-flex;   /* place input and text on one line */
+  align-items: left;
+  gap: 0.1rem;
+  cursor: pointer;
+  user-select: none;
+}
+
+/* optional: make click area larger */
+.radio-item input {
+  margin: 0;
+  width: 1.5em;
+  height: 1.5em;
+}
+
+/* small-screen: stack vertically */
+@media (max-width: 420px) {
+  .radio-group {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

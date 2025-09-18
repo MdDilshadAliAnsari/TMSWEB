@@ -1,0 +1,28 @@
+<div class="container">
+    <!-- role.component.html -->
+    <div *ngIf="errorMessage" class="error-box">{{ errorMessage }}</div>
+    
+    <div class="table-wrapper">
+    <table *ngIf="MasterPriorities.length > 0; else noRoles" class="table-custom">
+      <thead>
+        <tr>
+          <th style="display: none;">Role ID</th>
+          <th>TASK PRIORITY NAME</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let Priority of MasterPriorities">
+          <td style="display: none;">{{ Priority.taskspriorityid }}</td>
+          <td>{{ Priority.name }}</td>
+        </tr>
+      </tbody>
+    </table>
+    
+    <ng-template #noRoles>
+      <p>No tasks priority found.</p>
+    </ng-template>
+    </div>
+    
+    
+      
+    

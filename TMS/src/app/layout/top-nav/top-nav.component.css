@@ -1,0 +1,149 @@
+
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+}
+
+.top-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #1c2a4d;
+  padding: 10px 20px;
+  flex-wrap: wrap;
+}
+
+/* Left Menu */
+.nav-left a {
+  color: white;
+  text-decoration: none;
+  margin-right: 20px;
+  font-weight: 500;
+}
+
+.nav-left a:hover {
+  text-decoration: underline;
+  cursor: pointer; 
+}
+ 
+.menu a:hover,
+.menu span:hover {
+  background-color: #ddd;
+  color: #2b304a;;
+}
+
+/* Right Dropdown Menu */
+.nav-right {
+  position: relative;
+}
+
+.dropbtn {
+  background-color: #1c2a4d;
+  color: white;
+  border: none;
+  font-size: 16px;
+  cursor: pointer;
+  padding: 8px 12px;
+}
+
+.dropdown-content {
+  display: none;
+  position: absolute;
+  right: 0;
+  background-color: #f9f9f9;
+  min-width: 160px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+  z-index: 1;
+  cursor: pointer; 
+}
+
+.dropdown-content a {
+  color: black;
+  padding: 10px 16px;
+  text-decoration: none;
+  display: block;
+  cursor: pointer; 
+}
+
+.dropdown-content a:hover {
+  background-color: #eee;
+}
+
+/* Show dropdown on hover */
+.dropdown:hover .dropdown-content {
+  display: block;
+  cursor: pointer; 
+}
+
+/* Responsive - Stack menu items vertically */
+@media (max-width: 600px) {
+  .top-nav {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .nav-left a {
+    margin: 10px 0;
+    display: block;
+  }
+
+  .dropbtn {
+    padding: 10px 0;
+  }
+
+  .dropdown-content {
+    right: auto;
+    left: 0;
+  }
+}
+.logo {
+  height:25px;
+  width: 75px; /* Maintains aspect ratio */    
+  padding: 0px;
+}
+@media (max-width: 600px) {
+  .logo {
+    height: 40px;
+  }
+}
+
+
+
+.top-bar {
+  background-color: #1c2a4d;
+  color: white;
+  padding: 10px;
+  display: flex;
+  align-items: center;
+}
+
+.hamburger {
+  font-size: 24px;
+  background: none;
+  border: none;
+  color: white;
+  cursor: pointer;
+  margin-right: 10px;
+}
+
+.layout {
+  display: flex;
+}
+
+.main-content {
+  flex: 1;
+  padding: 20px;
+}
+
+/* Hide side nav on small screens */
+@media (max-width: 768px) {
+  .layout {
+    flex-direction: column;
+  }
+}

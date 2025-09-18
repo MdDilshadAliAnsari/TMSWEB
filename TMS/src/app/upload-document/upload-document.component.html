@@ -1,0 +1,47 @@
+
+<div *ngIf="errorMessage" class="error-box">
+    {{ errorMessage }}
+  </div>
+   
+    <div *ngIf="taskDetails"> 
+      <div class="container">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4"> 
+           <div class="ticket-sidebar">
+          <!-- Ticket Properties -->
+          <div class="border p-4 rounded shadow col-span-1"> 
+              <div class="flex justify-between items-center mb-3">
+              <h2 class="text-lg font-bold">#{{ taskDetails[0].task.taskserialno }} - {{ taskDetails[0].task.description }}</h2>
+             </div>
+             <!-- Key Information -->
+            <div>
+              <h4 class="font-semibold" style="background-color:burlywood;">ADD TASK DOCUMENT PROCESS</h4>
+              <p> Staus&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;: <b>{{ this.taskDetails[0].status }}</b></p> 
+             </div> 
+            <form (ngSubmit)="onUpload()" enctype="multipart/form-data">
+              <label>Upload File:</label><br /> 
+              <input  class="btn-back" type="file" (change)="onFileSelected($event)" />&nbsp;&nbsp;<br><br>
+              <button class="bg-blue-500 text-white px-4 py-1 rounded text-sm" type="submit">Upload</button>
+            </form>
+
+          </div> 
+        </div>  
+        <div class="border p-4 rounded shadow col-span-2">
+          <button type="button" (click)="goToAllticketPage()" class="btn-back">← Back</button>&nbsp; 
+          <div class="email-preview">  
+            <h4 class="font-semibold">Task Document Work flow</h4> 
+  
+            <ul class="status-list">
+              <li *ngFor="let item of taskList">
+                <div class="status-box">
+                  <div class="arrow-up"></div>
+                      {{ item }}
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div> 
+      
+      
+      </div> 
+    </div>
+  </div>
